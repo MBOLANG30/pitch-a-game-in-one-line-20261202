@@ -21,6 +21,11 @@ if (PITCH.length < 1 || PITCH.length > MAX_CHARS) {
 if (PITCH.trim().length === 0) {
   throw new Error("Pitch must not be only whitespace.");
 }
+// No leading or trailing whitespace: every character must earn its place,
+// and the gate counts characters (the em dash is one character, not three).
+if (PITCH !== PITCH.trim()) {
+  throw new Error("Pitch must not start or end with whitespace.");
+}
 if (PITCH.includes("\n") || PITCH.includes("\r")) {
   throw new Error("Pitch must be a single line.");
 }
